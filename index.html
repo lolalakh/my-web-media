@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff5f8">
+  <title>កូនទន្សាយតូច • Gallery</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="accessGate" class="gate">
+    <section class="gate-card">
+      <div class="brand-mark">♥</div>
+      <h1>កូនទន្សាយតូច</h1>
+      <p id="gateMessage">Enter the access code to continue.</p>
+      <form id="accessForm">
+        <input id="accessCode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Access code" required>
+        <button type="submit">Unlock website</button>
+      </form>
+      <small id="gateError" role="alert"></small>
+    </section>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#"><span>♥</span><b>កូនទន្សាយតូច</b></a>
+      <div class="top-actions">
+        <button id="pinLockBtn" class="icon-btn" title="Lock with PIN">⌑</button>
+        <button id="themeBtn" class="icon-btn" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="avatar">♥</div>
+      <h1>កូនទន្សាយតូច <span>♡</span></h1>
+      <p>Welcome ពិភពឋានសួគ៍</p>
+      <div class="stats">
+        <div><strong id="videoCount">0</strong><span>Videos</span></div>
+        <div><strong id="pictureCount">0</strong><span>Pictures</span></div>
+        <div><strong id="totalCount">0</strong><span>Total</span></div>
+      </div>
+    </section>
+
+    <main>
+      <section class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-type="all">All</button>
+          <button class="tab" data-type="videos">Videos</button>
+          <button class="tab" data-type="pictures">Pictures</button>
+        </div>
+        <div class="tools">
+          <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search media…" aria-label="Search media"></label>
+          <select id="sortSelect" aria-label="Sort order">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <button id="reloadBtn" class="secondary">↻ Reload</button>
+        </div>
+      </section>
+      <p id="status" class="status" aria-live="polite">Loading gallery…</p>
+      <section id="gallery" class="gallery" aria-label="Media gallery"></section>
+      <button id="loadMoreBtn" class="load-more hidden">Load more</button>
+    </main>
+    <footer>Made with ♥ for កូនទន្សាយតូច</footer>
+  </div>
+
+  <div id="viewer" class="viewer hidden" role="dialog" aria-modal="true">
+    <button id="closeViewer" class="viewer-close" aria-label="Close">×</button>
+    <button id="previousItem" class="viewer-nav prev" aria-label="Previous">‹</button>
+    <div class="viewer-stage" id="viewerStage"></div>
+    <button id="nextItem" class="viewer-nav next" aria-label="Next">›</button>
+    <div class="viewer-bottom"><span id="viewerTitle"></span><a id="downloadItem" download>↓ Download</a></div>
+  </div>
+
+  <div id="pinDialog" class="gate hidden">
+    <section class="gate-card">
+      <div class="brand-mark">⌑</div>
+      <h2 id="pinTitle">Set a gallery PIN</h2>
+      <p id="pinDescription">Create a PIN to quickly lock this gallery on this device.</p>
+      <form id="pinForm">
+        <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{4,12}" minlength="4" maxlength="12" placeholder="4–12 digit PIN" required>
+        <button type="submit">Continue</button>
+      </form>
+      <button id="cancelPin" class="text-btn">Cancel</button>
+      <small id="pinError" role="alert"></small>
+    </section>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
